@@ -12,7 +12,7 @@ for gi,g in enumerate(P):
     tree.append(G)
 VD=['expected','admired','fine','laughed at','eyebrows','divided','frowned on','not okay','illegal']
 site={'tree':tree,'units':units,'noun':['case','cases'],'VD':VD,'by':'group','PANEL':False,'TABS':[['Dictionary','./'],['Outline','outline.html'],['Granular','granular.html']],
- 'INTRO':'The rule people say, and the one they follow. Hollow dots: groups who disagree (hover a row).'}
+ 'INTRO':'Every rule people say out loud, and how it actually gets applied. One rule, “drugs are bad,” covers coffee (expected) and cocaine (illegal). Here is where that gap is widest.','LINKS':[['Granular →','granular.html','Build a sentence, see how it lands']]}
 theme=r'''
 :root{--bg:#f2ead8;--fg:#251c12;--fg2:#3b2f20;--dim:#6b5b43;--line:#d8c9aa;--line2:#e4d8bf;--acc:#8b1a1a;--hov:#ebe1ca;--sel:#e7d9ba;--hl:#f3d36b;--panel:#f6efe0;--bar:#f2ead8;
 --display:"IM Fell English",serif;--text:"EB Garamond",Garamond,serif;--label:"IM Fell English SC","EB Garamond",serif;
@@ -20,8 +20,8 @@ theme=r'''
 body{font-size:16px}#say{font-size:28px}
 .gh,.sub,.crumb .c,.hw h3,.hg .hgr h4{font-weight:400;letter-spacing:.03em}
 .sub{font-size:16px}.sub i{font-family:var(--text);color:var(--fg2)}
-.nr{display:grid;grid-template-columns:minmax(0,1fr) 260px 92px;gap:20px;align-items:center}
-.nr .tx{font-size:16px;line-height:1.35}.nr .tip{font-style:italic}.nr .tip em{font-style:italic;color:var(--c)}
+.nr{display:grid;grid-template-columns:minmax(0,1fr) 320px 92px;gap:20px;align-items:center}
+.nr .tx{font-size:16px;line-height:1.35}.nr .tip{position:static;display:block;box-shadow:none;border:0;background:none;padding:0;margin:3px 0 0;font-size:14px;color:var(--dim);white-space:normal}.lgd{font:italic 13.5px var(--text);color:var(--dim)}.lgd i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--fg);margin:0 5px 0 0;vertical-align:0}.lgd i.o{background:none;border:1.5px solid var(--fg);margin-left:12px}.nr .tip{font-style:italic}.nr .tip em{font-style:italic;color:var(--c)}
 .nr .dis{display:block;font-size:13.5px;font-style:italic;color:var(--dim)}.nr .dis em{color:var(--c);font-style:italic}
 .sc{position:relative;height:16px;display:grid;grid-template-columns:repeat(9,1fr)}
 .sc i{border-left:1px solid var(--line)}.sc i:first-child{border-left:0}
@@ -33,7 +33,18 @@ body{font-size:16px}#say{font-size:28px}
 .ax{position:relative;height:16px}.ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .rng{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line2);width:100%;text-align:left}
 .rng:hover{background:var(--hov)}.rng .tx{font-size:15px}.rng .tx i{color:var(--dim)}
-.rb{position:absolute;top:50%;height:4px;margin-top:-2px;background:var(--acc);opacity:.35}
+.rb{position:absolute;top:50%;height:6px;margin-top:-3px;background:var(--acc);opacity:.22;border-radius:3px}
+.gx,.gp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center}
+.gx{font:italic 14px var(--text);color:var(--dim);padding-bottom:6px;border-bottom:1px solid var(--fg);margin-top:-4px}
+.gp{width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line2)}.gp:hover{background:var(--hov)}
+.gt .sb{display:block;font-size:17px;line-height:1.3}.gt .sb i{color:var(--dim)}
+.gt .said{display:block;font:italic 16px var(--text);color:var(--acc);margin-top:2px}
+.gs .sc{height:20px}.gs .dot{width:13px;height:13px;margin:-6.5px 0 0 -6.5px}
+.ends{display:flex;justify-content:space-between;gap:16px;margin-top:6px;font-size:14px;line-height:1.3;color:var(--fg2)}
+.ends span:last-child{text-align:right}.ends b{display:block;font:italic 13.5px var(--text);color:var(--c)}
+.gran{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:baseline;margin-top:28px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);text-decoration:none}
+.gran b{font:400 22px var(--display)}.gran span{color:var(--fg2)}.gran .go{color:var(--acc)}.gran:hover{border-color:var(--acc)}
+@media (max-width:860px){.gx{display:none}.gp{grid-template-columns:1fr;gap:10px}.gran{grid-template-columns:1fr}}
 @media (max-width:860px){.nr{grid-template-columns:minmax(0,1fr) 120px;row-gap:2px}.nr .vw{grid-column:2;text-align:right}.cols{display:none}.rng{grid-template-columns:1fr}}
 '''
 js=r'''
@@ -42,11 +53,12 @@ SITE.BLOB=u=>[u.g,u.said,u.f,VD[u.v],...u.mv.map(m=>m[0]+' '+m[2])].join(' ');
 SITE.GROUP=u=>u.g+' — “'+u.said.replace(/^“|”$/g,'')+'”';
 SITE.SAY=(it,u,q)=>q?`Norm Dictionary: “${esc(q)}”`:!it?'Norm Dictionary':`Norm Dictionary: <b>${esc(it.n.toLowerCase())}</b>`;
 const scale=(u,extra='')=>`<span class="sc">${VD.map(()=>'<i></i>').join('')}${extra}${u.mv.map(m=>`<span class="dot o" style="left:${pos(m[1])};--c:var(--v${m[1]})" title="${esc(m[0])}: ${esc(m[2])}"></span>`).join('')}<span class="dot" style="left:${pos(u.v)};--c:var(--v${u.v})" title="${VD[u.v]}"></span></span>`;
-SITE.COLS=()=>`<div class="cols"><div class="nr"><span></span><span class="ax">${[0,4,8].map(v=>`<span style="left:${pos(v)}">${VD[v]}</span>`).join('')}</span><span></span></div></div>`;
+SITE.COLS=()=>`<div class="cols"><div class="nr"><span class="lgd"><i></i>how most people see it<i class="o"></i>a group that disagrees</span><span class="ax">${[0,2,4,6,8].map(v=>`<span style="left:${pos(v)}">${VD[v]}</span>`).join('')}</span><span></span></div></div>`;
 SITE.ROW=(u,Q)=>`<div class="nr"><span class="tx">${hl(u.f,Q)}${cpb(u.c)}${u.mv.length?`<span class="tip">but ${u.mv.map(m=>`${esc(m[0])}: <em style="--c:var(--v${m[1]})">${esc(m[2])}</em>`).join('; ')}</span>`:''}</span>${scale(u)}<span class="vw" style="--c:var(--v${u.v})">${VD[u.v]}</span></div>`;
 SITE.FEATURE=()=>{const S2={};SITE.units.forEach(u=>{const k=u.it+'|'+u.g;(S2[k]=S2[k]||{it:u.it,g:u.g,said:u.said,v:[]}).v.push(u)});
- const L=Object.values(S2).map(s=>{const vs=s.v.map(u=>u.v);return {...s,lo:Math.min(...vs),hi:Math.max(...vs)}}).sort((a,b)=>(b.hi-b.lo)-(a.hi-a.lo)).slice(0,10);
- const D=SITE.units.map(u=>({u,d:u.mv.length?Math.max(...u.mv.map(m=>Math.abs(m[1]-u.v))):0})).filter(x=>x.d).sort((a,b)=>b.d-a.d).slice(0,8);
- return `<h3>Where the rule and the practice are furthest apart</h3>${L.map(s=>`<button class="rng" data-id="${s.it}"><span class="tx">${esc(ITEMS[s.it].n)}, <i>${esc(s.g.toLowerCase())}</i>. Said: ${esc(s.said)}</span><span class="sc">${VD.map(()=>'<i></i>').join('')}<span class="rb" style="left:${pos(s.lo)};width:calc(${pos(s.hi)} - ${pos(s.lo)})"></span>${s.v.map(u=>`<span class="dot" style="left:${pos(u.v)};--c:var(--v${u.v})"></span>`).join('')}</span></button>`).join('')}`};
+ const L=Object.values(S2).map(s=>{const lo=s.v.reduce((a,u)=>u.v<a.v?u:a),hi=s.v.reduce((a,u)=>u.v>=a.v?u:a);return {...s,lo,hi,span:hi.v-lo.v}}).filter(s=>s.span>=4).sort((a,b)=>b.span-a.span||b.v.length-a.v.length).slice(0,12);
+ const ax=`<div class="gx"><span></span><span class="ax">${[0,2,4,6,8].map(v=>`<span style="left:${pos(v)}">${VD[v]}</span>`).join('')}</span></div>`;
+ return `<h3>One rule, said out loud · how far apart its cases land</h3>${ax}${L.map(s=>`<button class="gp" data-id="${s.it}"><span class="gt"><span class="sb">${esc(ITEMS[s.it].n)}, <i>${esc(s.g.toLowerCase())}</i></span><span class="said">${esc(s.said)}</span></span><span class="gs"><span class="sc">${VD.map(()=>'<i></i>').join('')}<span class="rb" style="left:${pos(s.lo.v)};width:calc(${pos(s.hi.v)} - ${pos(s.lo.v)})"></span>${s.v.map(u=>`<span class="dot" style="left:${pos(u.v)};--c:var(--v${u.v})"></span>`).join('')}</span><span class="ends"><span><b style="--c:var(--v${s.lo.v})">${VD[s.lo.v]}</b> ${esc(s.lo.f)}</span><span><b style="--c:var(--v${s.hi.v})">${VD[s.hi.v]}</b> ${esc(s.hi.f)}</span></span></span></button>`).join('')}
+ <a class="gran" href="granular.html"><b>Granular</b><span>Build the case yourself: who does what, to whom, where. Watch the verdict move.</span><span class="go">Open →</span></a>`};
 '''
 page4('normdictionary','Norm Dictionary','family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English&family=IM+Fell+English+SC',theme,site,js)
